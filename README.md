@@ -20,8 +20,5 @@
 
 ## 사용 자산
 
-- [SEVIR](https://github.com/MIT-AI-Accelerator/eie-sevir) 관측 영역과 [Natural Earth](https://www.naturalearthdata.com/) 배경 지도
-- [Pretendard](https://github.com/orioncactus/pretendard)와 [Noto Sans KR](https://github.com/google/fonts/tree/main/ofl/notosanskr) 웹 글꼴. 두 글꼴의 라이선스는 `assets/fonts/`에 있습니다.
-
 박영재 · 광운대학교  
 Young-Jae Park · Kwangwoon University
