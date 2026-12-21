@@ -1,0 +1,47 @@
+{
+  "source": "NPU_Nowcasting_Explorer_Handoff_and_Figures_20261216(1).zip",
+  "files": [
+    {
+      "path": "assets/images/framework/framework_4stage.png",
+      "sha256": "3cf3d8d9e7a01e97cd1eea0bb3fd9122171b15e90b33f4a392d96873f0e6fb09",
+      "width": 2048,
+      "height": 588
+    },
+    {
+      "path": "assets/images/gallery/large18_case_000.png",
+      "sha256": "1e9136c8e97a2640c814848e0d8e3682c576b7675e23badfed83e7264b4bbaa9",
+      "width": 2048,
+      "height": 1675
+    },
+    {
+      "path": "assets/images/gallery/large18_case_002.png",
+      "sha256": "732ac16e6295c20f165156675d23de7fa500b32420d9fb26263daeaec69a0190",
+      "width": 2048,
+      "height": 1675
+    },
+    {
+      "path": "assets/images/gallery/large18_case_004.png",
+      "sha256": "79269f0e153a0dde3cfb62519d3a80da81c7c4b20f8d2b1e4455c8641a97e0e7",
+      "width": 2048,
+      "height": 1675
+    },
+    {
+      "path": "assets/images/gallery/small26_case_000.png",
+      "sha256": "a781afdfc2b135425bc0c1aed34f44068a8579028f8b13aae235483513d01a7a",
+      "width": 2048,
+      "height": 1675
+    },
+    {
+      "path": "assets/images/gallery/small26_case_002.png",
+      "sha256": "70f853961322ede62bfd698ef6640337a1028991ccad4f3a99ae279ccde607fa",
+      "width": 2048,
+      "height": 1675
+    },
+    {
+      "path": "assets/images/gallery/small26_case_004.png",
+      "sha256": "608821c4ea41ab588b479d88baae689e8cdabc7d3cd986ba59ea2fc44daed998",
+      "width": 2048,
+      "height": 1675
+    }
+  ]
+}
