@@ -1,0 +1,96 @@
+/* 장치별 측정값 */
+#panel-performance {
+  --gpu: #737e79;
+  --npu: var(--red);
+  --metric-pad: clamp(20px, 2.1vw, 32px);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.metric-heading, .metric-tools, .chart-head, .chart-key, .chart-key span, .meter-label {
+  display: flex;
+  align-items: center;
+}
+.metric-heading, .chart-head { justify-content: space-between; gap: 18px; }
+.metric-heading { padding: 32px 0 24px; }
+.metric-heading h1 { margin-top: 6px; font-size: clamp(26px, 2.2vw, 34px); line-height: 1.2; letter-spacing: -.04em; }
+.metric-tools { gap: 12px; }
+.metric-tools select { min-width: 114px; min-height: 38px; font-size: 14px; font-weight: 550; }
+.metrics-box {
+  padding: var(--metric-pad);
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 3px 10px #23251e04;
+}
+.metrics-box + .metrics-box { margin-top: 20px; }
+.metrics-box h2 { font: 680 19px/1.4 var(--font); letter-spacing: -.035em; }
+.chart-key { gap: 16px; color: var(--gray); font-size: 13px; font-weight: 550; }
+.chart-key span { gap: 6px; }
+.chart-key span::before { content: ''; width: 9px; height: 9px; border-radius: 3px; background: var(--gpu); }
+.chart-key span:last-child::before { background: var(--npu); }
+#bars { display: grid; gap: 17px; margin-top: 24px; }
+.meter-group { color: var(--ink); font-size: 15px; font-weight: 680; letter-spacing: -.02em; }
+.meter-line + .meter-group { margin-top: 4px; padding-top: 20px; border-top: 1px solid var(--line); }
+.meter-line { display: grid; align-items: center; grid-template-columns: 185px minmax(0, 1fr) 84px; gap: 20px; }
+.meter-label { gap: 12px; font-size: 14px; font-weight: 520; letter-spacing: -.01em; }
+.meter-device { display: inline-block; color: var(--gray); font: 690 12px/1.5 var(--font); letter-spacing: .02em; min-width: 29px; }
+.meter-track, .meter-fill { display: block; height: 12px; border-radius: 4px; }
+.meter-track { background: #eff1f0; }
+.meter-fill { background: var(--gpu); }
+.meter-value { text-align: right; font-size: 15px; font-weight: 640; white-space: nowrap; }
+.meter-value small { font-size: 12px; font-weight: 520; color: var(--gray); }
+.metrics-box [data-device="NPU"] .meter-fill { background: var(--npu); }
+.metrics-box [data-device="NPU"] :is(.meter-value, .meter-device) { color: var(--npu); }
+.metrics-box .table-wrap { max-width: 100%; overflow-x: auto; margin-top: 18px; scrollbar-color: #a9afac transparent; }
+.metrics-box table { width: 100%; border-spacing: 0; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+.metrics-box :is(td, th) { border-bottom: 1px solid #e9ebe9; padding: 13px 16px; text-align: left; line-height: 1.45; font-weight: 480; }
+.metrics-box :is(td, th):nth-child(n+4) { text-align: right; }
+.metrics-box thead th { background: #f5f6f5; color: var(--gray); font: 550 13px/1.5 var(--kr); letter-spacing: -.02em; }
+.metrics-box thead th:first-child { border-radius: 7px 0 0 0; }
+.metrics-box thead th:last-child { border-radius: 0 7px 0 0; }
+.metrics-box tbody th { font-weight: 560; }
+.metrics-box tbody [data-device="NPU"] { background: #fcf6f4; }
+.metrics-box tbody .meter-separator > * { border-top: 2px solid var(--line); }
+#panel-performance[data-measure="energy"] tr > :nth-child(4),
+#panel-performance[data-measure="ms"] tr > :nth-child(6) { font-weight: 670; color: var(--red); }
+.metrics-box.numbers p {
+  margin: 15px 0 0;
+  color: var(--gray);
+  font: 420 13px/1.7 var(--kr);
+  letter-spacing: -.015em;
+  word-break: keep-all;
+}
+@media (max-width: 760px) {
+  .metric-heading { align-items: flex-start; flex-direction: column; padding: 24px 0 18px; }
+  .metric-tools { justify-content: space-between; width: 100%; gap: 8px; }
+  .meter-line { grid-template-columns: 170px minmax(0, 1fr) 75px; gap: 12px; }
+  .meter-label { font-size: 13px; gap: 8px; }
+  .metrics-box :is(td, th) { padding: 11px 13px; font-size: 13px; }
+  .metrics-box thead th { font-size: 12px; }
+  .metrics-box.numbers p { font-size: 12px; }
+}
+@media (max-width: 560px) {
+  #panel-performance { --metric-pad: 16px; }
+  .metric-tools select { min-width: 0; font-size: 13px; padding-left: 10px; }
+  .metric-tools .seg button { padding-inline: clamp(7px, 2.4vw, 12px); font-size: 13px; }
+  .metrics-box h2 { font-size: 16px; }
+  .metrics-box + .metrics-box { margin-top: 14px; }
+  .chart-head { gap: 8px; flex-wrap: wrap; }
+  .chart-key { gap: 9px; font-size: 11px; }
+  .chart-key span { gap: 4px; }
+  .chart-key span::before { width: 7px; height: 7px; border-radius: 2px; }
+  #bars { gap: 16px; margin-top: 19px; }
+  .meter-line { grid-template-columns: 1fr auto; gap: 7px 4px; }
+  .meter-track { grid-area: 2 / 1 / 3 / 3; }
+  .meter-track, .meter-fill { height: 9px; border-radius: 3px; }
+  .meter-value { font-size: 14px; }
+  .meter-value small { font-size: 11px; }
+  .metrics-box .table-wrap { margin-top: 14px; }
+}
+@media (max-width: 355px) {
+  .metric-tools .seg button { padding-inline: 7px; font-size: 12px; }
+  .metric-tools select { font-size: 12px; }
+  .meter-label { gap: 5px; font-size: 12px; }
+  .meter-device { font-size: 11px; min-width: 26px; }
+}
