@@ -1,5 +1,5 @@
 /*
- * NPU Nowcasting Explorer v0.4
+ * NPU Nowcasting Explorer v0.5 — Forecast Map
  * 저장된 4개 예측 단계만 표시합니다. 원시 추론이나 숫자 차이 계산은 하지 않습니다.
  * 세 패널을 하나의 MP4에 담아 재생 중 프레임이 서로 어긋나지 않게 합니다.
  */
@@ -9,6 +9,7 @@
   const steps = [5, 10, 15, 20];
   const cases = [0, 2, 4];
   const eventIds = {0:'R19010201527419',2:'R19010201527432',4:'R19010201527434'};
+  const catalog = window.NPU_GEO;
   const frameSeconds = 1.5;
   const duration = frameSeconds * steps.length;
   const video = $('forecast-video');
@@ -22,6 +23,7 @@
     caseId: cases.includes(Number(query.get('case'))) && query.has('case') ? Number(query.get('case')) : 2,
     step: steps.includes(Number(query.get('step'))) ? steps.indexOf(Number(query.get('step'))) : 0,
     speed: speedChoices.includes(Number(query.get('speed'))) ? Number(query.get('speed')) : 1,
+    visual: query.get('view') === 'contour' ? 'contour' : 'radar',
     tab: ['performance', 'research'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'player',
     intentPlay: !motionPreference.matches && query.get('play') !== '0',
     playing: false, ready: false, engine: 'video', sprite: null,
@@ -33,7 +35,17 @@
   function baseName(model = state.model, caseId = state.caseId) {
     return `${model === 'Large' ? 'large18' : 'small26'}_case_${String(caseId).padStart(3, '0')}`;
   }
-  function pathFor(suffix) { return `./assets/media/${baseName()}${suffix}`; }
+  function mediaBase(model = state.model, caseId = state.caseId) { return `${state.visual}_${baseName(model, caseId)}`; }
+  function pathFor(suffix) { return `./assets/media/${mediaBase()}${suffix}`; }
+  function selectedGeo() { return catalog.cases[String(state.caseId)]; }
+  function utcTime(iso, seconds = false) { return iso.slice(11, seconds ? 19 : 16); }
+  function updateForecastClock() {
+    const geo = selectedGeo();
+    $('lead-caption').textContent = 'FORECAST LEAD';
+    $('lead-value').textContent = `+${geo.lead_minutes[state.step]}`;
+    $('lead-unit').textContent = 'MIN';
+    $('forecast-valid-time').textContent = `유효 시각 ${utcTime(geo.valid_times_utc[state.step], true)} UTC · t+${steps[state.step]}`;
+  }
   function announce(text) { $('announcement').textContent = text; }
   function notice(text) { $('media-notice').textContent = text || ''; $('media-notice').hidden = !text; }
   function toast(text) {
@@ -49,6 +61,7 @@
     url.searchParams.set('case', String(state.caseId));
     url.searchParams.set('step', String(steps[state.step]));
     url.searchParams.set('speed', String(state.speed));
+    url.searchParams.set('view', state.visual);
     if (!state.intentPlay) url.searchParams.set('play', '0');
     else url.searchParams.delete('play');
     // player 요소로 자동 스크롤되지 않도록 실제 요소 ID와 다른 URL 상태를 씁니다.
@@ -77,6 +90,7 @@
       button.classList.toggle('completed', index < state.step);
       button.style.setProperty('--step-progress', `${index === state.step ? (state.playing ? Math.max(2, fraction * 100) : 100) : 0}%`);
     });
+    updateForecastClock();
   }
   function updatePlaybackUI() {
     const status = $('playback-status');
@@ -165,7 +179,7 @@
     if (state.sprite) {
       state.ready = true;
       state.mediaError = false;
-      notice('원본 프레임으로 4개 예측 단계를 재생합니다.');
+      notice('저장된 지도 프레임으로 예측을 재생합니다.');
       drawFrame();
       updatePlaybackUI();
       if (state.intentPlay) playPlayback();
@@ -177,9 +191,23 @@
     $('event-id').textContent = eventIds[state.caseId];
     $('active-model').textContent = state.model;
     $('speed-select').value = String(state.speed);
+    const geo = selectedGeo();
+    $('forecast-region').textContent = geo.region_ko;
+    $('region-summary').textContent = geo.region_en;
+    $('time-reference-label').textContent = '예측 기준 · UTC';
+    $('reference-time').innerHTML = `${geo.reference_time_utc.slice(0,10).replaceAll('-','.')} <b>${utcTime(geo.reference_time_utc,true)}</b>`;
+    $('reference-time-note').textContent = '과거자료 · 시각 재구성';
+    $('center-coordinates').textContent = `${geo.center_lat.toFixed(2)}°N · ${Math.abs(geo.center_lon).toFixed(2)}°W`;
+    document.querySelectorAll('[data-step]').forEach(button => {
+      const index = Number(button.dataset.step);
+      button.querySelector('span').textContent = `+${geo.lead_minutes[index]} min`;
+      button.querySelector('small').textContent = `${utcTime(geo.valid_times_utc[index])} · t+${steps[index]}`;
+      button.setAttribute('aria-label', `${geo.lead_minutes[index]}분 후, ${utcTime(geo.valid_times_utc[index],true)} UTC, 예측 step ${steps[index]}`);
+    });
+    document.querySelectorAll('[data-visual]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.visual === state.visual)));
     document.querySelectorAll('[data-model]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.model === state.model)));
     $('video-download').href = pathFor('.mp4');
-    $('video-download').download = `${baseName()}.mp4`;
+    $('video-download').download = `${mediaBase()}.mp4`;
     const imagePath = `./assets/images/${baseName()}.png`;
     $('source-image').src = imagePath;
     $('source-image').alt = `${state.model} Case ${state.caseId}: Ground truth, GPU FP32, NPU, Difference at forecast steps 5, 10, 15, 20`;
@@ -191,8 +219,8 @@
   function renderCaseCards() {
     $('case-cards').innerHTML = cases.map(caseId => `
       <button type="button" class="case-card" data-case="${caseId}" aria-pressed="${caseId === state.caseId}" aria-label="${state.model} Case ${caseId}, ${eventIds[caseId]} 재생">
-        <div class="case-card-visual"><img src="./assets/media/${baseName(state.model, caseId)}_poster.webp" alt="${state.model} Case ${caseId}의 GPU, NPU, Difference 미리보기" loading="lazy"><span class="case-card-overlay">선택됨</span></div>
-        <div class="case-card-copy"><strong>CASE ${String(caseId).padStart(2, '0')}</strong><small>${eventIds[caseId]}</small><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></div>
+        <div class="case-card-visual"><img src="./assets/media/${mediaBase(state.model, caseId)}_poster.webp" alt="${catalog.cases[String(caseId)].region_ko}, ${state.model}의 GPU, NPU, Difference 지도 미리보기" loading="lazy"><span class="case-card-overlay">선택됨</span></div>
+        <div class="case-card-copy"><strong>${catalog.cases[String(caseId)].region_ko}</strong><small>CASE ${String(caseId).padStart(2, '0')} · ${catalog.cases[String(caseId)].region_en}</small><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></div>
       </button>`).join('');
   }
   function loadClip({initialStep = 0} = {}) {
@@ -301,6 +329,13 @@
     state.model = button.dataset.model;
     loadClip();
     announce(`${state.model} 모델로 변경했습니다.`);
+  }));
+  document.querySelectorAll('[data-visual]').forEach(button => button.addEventListener('click', () => {
+    if (state.visual === button.dataset.visual) return;
+    const step = state.step;
+    state.visual = button.dataset.visual;
+    loadClip({initialStep:step});
+    announce(state.visual === 'radar' ? '레이더 색상 지도' : '등치선 지도');
   }));
   $('case-select').addEventListener('change', event => { state.caseId = Number(event.target.value); loadClip(); });
   $('case-cards').addEventListener('click', event => {

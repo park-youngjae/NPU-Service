@@ -1,0 +1,886 @@
+{
+  "asset_type": "Offline context basemap and transparent labels",
+  "access_date": "2026-12-21",
+  "canvas_pixels": [
+    512,
+    512
+  ],
+  "projection_proj4": "+proj=laea +lat_0=38 +lon_0=-98 +units=m +a=6370997.0 +ellps=sphere",
+  "angular_source_crs": "WGS84 geographic coordinates; GeoJSON longitude, latitude order",
+  "projected_extent_meters": [
+    384000.0,
+    384000.0
+  ],
+  "svg_or_png_axes": "x right/east in projected grid; y down/south in projected grid",
+  "image_orientation": "Projected y increases upwards; rendered maps use y_max at the top",
+  "raster_overlay_requirement": "The supplied v0.4 source PNGs have south at the top, empirically matched to official SEVIR VIL rows. Vertically flip GPU, NPU, and difference frames before overlaying these unflipped basemaps.",
+  "geometric_processing": {
+    "source_scale": "Natural Earth 1:10,000,000",
+    "simplification_tolerance_m": 70.0,
+    "steps": [
+      "Clip source features to a broad study region",
+      "Project longitude/latitude with SEVIR spherical LAEA",
+      "Clip in projected coordinates to each exact 384000 m square",
+      "Simplify vectors with topology preserved",
+      "Render to a square 512 by 512 pixel canvas without margins"
+    ],
+    "note": "The generalized basemap is geographic context, not a survey-grade boundary source."
+  },
+  "natural_earth_repository": "https://github.com/nvkelso/natural-earth-vector",
+  "natural_earth_commit": "ca96624a56bd078437bca8184e78163e5039ad19",
+  "natural_earth_license": "Public domain",
+  "natural_earth_license_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "natural_earth_coordinate_url": "https://www.naturalearthdata.com/features/",
+  "catalog_source_url": "https://raw.githubusercontent.com/MIT-AI-Accelerator/eie-sevir/master/CATALOG.csv",
+  "source_files": [
+    {
+      "file": "ne_10m_admin_1_states_provinces.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces.geojson",
+      "bytes": 40726851,
+      "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5"
+    },
+    {
+      "file": "ne_10m_admin_1_states_provinces_lines.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_admin_1_states_provinces_lines.geojson",
+      "bytes": 21092537,
+      "sha256": "1a1f30ccaaf4cc9c4bde34266f0b8cbb955d3a4cf254b756912255f2ec7c75b6"
+    },
+    {
+      "file": "ne_10m_coastline.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_coastline.geojson",
+      "bytes": 10110735,
+      "sha256": "6f75ae0e0de157b14946e2255eb1f5486d9a13819032e26d4610852d296788f6"
+    },
+    {
+      "file": "ne_10m_populated_places_simple.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_populated_places_simple.geojson",
+      "bytes": 4932147,
+      "sha256": "fd3fa867a320cbd5c5b6bb5bc550afeec2939fb2cef688e508007282a55ac42f"
+    },
+    {
+      "file": "ne_10m_rivers_lake_centerlines.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_rivers_lake_centerlines.geojson",
+      "bytes": 7307743,
+      "sha256": "bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a"
+    },
+    {
+      "file": "ne_10m_land.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_land.geojson",
+      "bytes": 10157965,
+      "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416"
+    },
+    {
+      "file": "ne_10m_lakes.geojson",
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_10m_lakes.geojson",
+      "bytes": 5043554,
+      "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9"
+    }
+  ],
+  "cases": [
+    {
+      "case": "000",
+      "event_id": "R19010201527419",
+      "region": "Texas / Mexico",
+      "basemap_png": "case_000_basemap.png",
+      "labels_png": "case_000_labels.png",
+      "geography_geojson": "case_000_geography.geojson",
+      "projected_bounds_m": [
+        -374000.00000000006,
+        -1131000.0000000002,
+        9999.999999999942,
+        -747000.0000000002
+      ],
+      "catalog_lower_left_lon_lat": [
+        -101.7867054346728,
+        27.750483018824053
+      ],
+      "catalog_upper_right_lon_lat": [
+        -97.89495485185672,
+        31.27816140367907
+      ],
+      "corners_lon_lat": {
+        "lower_left": [
+          -101.7867054346728,
+          27.750483018824053
+        ],
+        "lower_right": [
+          -97.89872063530366,
+          27.815217926126152
+        ],
+        "upper_right": [
+          -97.8949548518567,
+          31.27816140367906
+        ],
+        "upper_left": [
+          -101.92722157978142,
+          31.209791804568805
+        ]
+      },
+      "corner_projection_extent_error_m": [
+        -3.3178366720676422e-09,
+        8.149072527885437e-10
+      ],
+      "pixel_transform": {
+        "x": "(projected_x - x_min) / 384000 * 512",
+        "y": "512 - (projected_y - y_min) / 384000 * 512"
+      },
+      "layer_feature_counts": {
+        "land": 1,
+        "states": 2,
+        "state_boundaries": 0,
+        "coastline": 0,
+        "cities": 8,
+        "rivers": 3,
+        "lakes": 1
+      },
+      "city_labels": [
+        {
+          "name": "San Antonio",
+          "longitude": -98.492693,
+          "latitude": 29.419847999999998,
+          "pixel_xy": [
+            434.86150457108135,
+            274.7427966947978
+          ],
+          "label_pixel_xy": [
+            427.86150457108135,
+            268.7427966947978
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "San Antonio",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 29.489279,
+            "longitude": -98.509251,
+            "pop_max": 1473000,
+            "scalerank": 3,
+            "featurecla": "Populated place",
+            "ne_id": 1159150503
+          }
+        },
+        {
+          "name": "Piedras Negras",
+          "longitude": -100.531652,
+          "latitude": 28.707638999999997,
+          "pixel_xy": [
+            168.4266746987715,
+            375.9156108349374
+          ],
+          "label_pixel_xy": [
+            175.4266746987715,
+            369.9156108349374
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Piedras Negras",
+            "adm0_a3": "MEX",
+            "iso_a2": "MX",
+            "latitude": 28.707639,
+            "longitude": -100.531652,
+            "pop_max": 139619,
+            "scalerank": 7,
+            "featurecla": "Populated place",
+            "ne_id": 1159138293
+          }
+        },
+        {
+          "name": "Eagle Pass",
+          "longitude": -100.489277,
+          "latitude": 28.71102399999999,
+          "pixel_xy": [
+            173.96386928790298,
+            375.5568384587684
+          ],
+          "label_pixel_xy": [
+            166.96386928790298,
+            369.5568384587684
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Eagle Pass",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 28.711024,
+            "longitude": -100.489277,
+            "pop_max": 53276,
+            "scalerank": 7,
+            "featurecla": "Populated place",
+            "ne_id": 1159133075
+          }
+        },
+        {
+          "name": "New Braunfels",
+          "longitude": -98.126321,
+          "latitude": 29.697810999999994,
+          "pixel_xy": [
+            482.3555104033306,
+            233.7940519252483
+          ],
+          "label_pixel_xy": [
+            475.3555104033306,
+            227.7940519252483
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "New Braunfels",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 29.697811,
+            "longitude": -98.126321,
+            "pop_max": 45840,
+            "scalerank": 8,
+            "featurecla": "Populated place",
+            "ne_id": 1159124281
+          }
+        },
+        {
+          "name": "Del Rio",
+          "longitude": -100.896384,
+          "latitude": 29.362948000000003,
+          "pixel_xy": [
+            123.42751425589233,
+            277.75761597229973
+          ],
+          "label_pixel_xy": [
+            130.42751425589233,
+            271.75761597229973
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Del Rio",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 29.362948,
+            "longitude": -100.896384,
+            "pop_max": 36068,
+            "scalerank": 7,
+            "featurecla": "Populated place",
+            "ne_id": 1159133107
+          }
+        },
+        {
+          "name": "Allende",
+          "longitude": -100.849979,
+          "latitude": 28.329988000000004,
+          "pixel_xy": [
+            125.48200251704213,
+            430.567458045274
+          ],
+          "label_pixel_xy": [
+            132.48200251704213,
+            424.567458045274
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Allende",
+            "adm0_a3": "MEX",
+            "iso_a2": "MX",
+            "latitude": 28.329988,
+            "longitude": -100.849979,
+            "pop_max": 19636,
+            "scalerank": 8,
+            "featurecla": "Populated place",
+            "ne_id": 1159129127
+          }
+        }
+      ],
+      "state_labels": [
+        {
+          "name": "Texas",
+          "pixel_xy": [
+            300.1163658350323,
+            254.6375822768441
+          ],
+          "placement": "representative point of the visible clipped administrative polygon"
+        }
+      ],
+      "scale_bar": {
+        "projected_meters": 50000,
+        "pixel_length": 66.66666666666667,
+        "label": "50 km grid"
+      }
+    },
+    {
+      "case": "002",
+      "event_id": "R19010201527432",
+      "region": "Mississippi / Alabama / Florida coast",
+      "basemap_png": "case_002_basemap.png",
+      "labels_png": "case_002_labels.png",
+      "geography_geojson": "case_002_geography.geojson",
+      "projected_bounds_m": [
+        832999.9999999998,
+        -989999.9999999997,
+        1216999.9999999998,
+        -605999.9999999997
+      ],
+      "catalog_lower_left_lon_lat": [
+        -89.46712331514411,
+        28.760442333268394
+      ],
+      "catalog_upper_right_lon_lat": [
+        -85.0851152662021,
+        31.81088481857612
+      ],
+      "corners_lon_lat": {
+        "lower_left": [
+          -89.46712331514411,
+          28.760442333268394
+        ],
+        "lower_right": [
+          -85.55599515450959,
+          28.39042494124832
+        ],
+        "upper_right": [
+          -85.0851152662021,
+          31.810884818576124
+        ],
+        "upper_left": [
+          -89.14052287110394,
+          32.20193307082509
+        ]
+      },
+      "corner_projection_extent_error_m": [
+        2.3283064365386963e-10,
+        0.0
+      ],
+      "pixel_transform": {
+        "x": "(projected_x - x_min) / 384000 * 512",
+        "y": "512 - (projected_y - y_min) / 384000 * 512"
+      },
+      "layer_feature_counts": {
+        "land": 5,
+        "states": 5,
+        "state_boundaries": 10,
+        "coastline": 16,
+        "cities": 9,
+        "rivers": 4,
+        "lakes": 1
+      },
+      "city_labels": [
+        {
+          "name": "Mobile",
+          "longitude": -88.049985,
+          "latitude": 30.680025000000004,
+          "pixel_xy": [
+            157.5009218977106,
+            211.34148474850412
+          ],
+          "label_pixel_xy": [
+            164.5009218977106,
+            205.34148474850412
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Mobile",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.680025,
+            "longitude": -88.049985,
+            "pop_max": 253466,
+            "scalerank": 6,
+            "featurecla": "Populated place",
+            "ne_id": 1159146263
+          }
+        },
+        {
+          "name": "Pensacola",
+          "longitude": -87.216935,
+          "latitude": 30.421126000000008,
+          "pixel_xy": [
+            266.96754438859534,
+            238.173894568513
+          ],
+          "label_pixel_xy": [
+            273.96754438859534,
+            232.173894568513
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Pensacola",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.421126,
+            "longitude": -87.216935,
+            "pop_max": 234384,
+            "scalerank": 6,
+            "featurecla": "Populated place",
+            "ne_id": 1159146265
+          }
+        },
+        {
+          "name": "Panama City",
+          "longitude": -85.655273,
+          "latitude": 30.15861,
+          "pixel_xy": [
+            469.55077216415447,
+            253.06633945376365
+          ],
+          "label_pixel_xy": [
+            462.55077216415447,
+            247.06633945376365
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Panama City",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.15861,
+            "longitude": -85.655273,
+            "pop_max": 100072,
+            "scalerank": 8,
+            "featurecla": "Populated place",
+            "ne_id": 1159124899
+          }
+        },
+        {
+          "name": "Gulfport",
+          "longitude": -89.092764,
+          "latitude": 30.367563999999998,
+          "pixel_xy": [
+            29.0212260536404,
+            270.43206111339
+          ],
+          "label_pixel_xy": [
+            36.021226053640405,
+            264.43206111339
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Gulfport",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.367564,
+            "longitude": -89.092764,
+            "pop_max": 82165,
+            "scalerank": 7,
+            "featurecla": "Populated place",
+            "ne_id": 1159133327
+          }
+        },
+        {
+          "name": "Dothan",
+          "longitude": -85.390587,
+          "latitude": 31.223455,
+          "pixel_xy": [
+            484.4347219824273,
+            91.72325616458215
+          ],
+          "label_pixel_xy": [
+            477.4347219824273,
+            85.72325616458215
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Dothan",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 31.223455,
+            "longitude": -85.390587,
+            "pop_max": 61741,
+            "scalerank": 7,
+            "featurecla": "Populated place",
+            "ne_id": 1159133221
+          }
+        },
+        {
+          "name": "Enterprise",
+          "longitude": -85.843996,
+          "latitude": 31.327815000000005,
+          "pixel_xy": [
+            425.72269781016774,
+            83.70287038465494
+          ],
+          "label_pixel_xy": [
+            418.72269781016774,
+            77.70287038465494
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Enterprise",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 31.327815,
+            "longitude": -85.843996,
+            "pop_max": 24205,
+            "scalerank": 7,
+            "featurecla": "Populated place",
+            "ne_id": 1159133235
+          }
+        },
+        {
+          "name": "Crestview",
+          "longitude": -86.572608,
+          "latitude": 30.754207,
+          "pixel_xy": [
+            343.4667345880925,
+            179.60570185521635
+          ],
+          "label_pixel_xy": [
+            350.4667345880925,
+            173.60570185521635
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Crestview",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.754207,
+            "longitude": -86.572608,
+            "pop_max": 22403,
+            "scalerank": 8,
+            "featurecla": "Populated place",
+            "ne_id": 1159124881
+          }
+        }
+      ],
+      "state_labels": [
+        {
+          "name": "Alabama",
+          "pixel_xy": [
+            248.16586894441923,
+            136.33018967324136
+          ],
+          "placement": "representative point of the visible clipped administrative polygon"
+        },
+        {
+          "name": "Florida",
+          "pixel_xy": [
+            375.7719501513699,
+            204.81073809416017
+          ],
+          "placement": "representative point of the visible clipped administrative polygon"
+        }
+      ],
+      "scale_bar": {
+        "projected_meters": 50000,
+        "pixel_length": 66.66666666666667,
+        "label": "50 km grid"
+      }
+    },
+    {
+      "case": "004",
+      "event_id": "R19010201527434",
+      "region": "Texas / Louisiana coast",
+      "basemap_png": "case_004_basemap.png",
+      "labels_png": "case_004_labels.png",
+      "geography_geojson": "case_004_geography.geojson",
+      "projected_bounds_m": [
+        223999.99999999892,
+        -1087999.9999999993,
+        607999.999999999,
+        -703999.9999999993
+      ],
+      "catalog_lower_left_lon_lat": [
+        -95.72272996494692,
+        28.180066591212
+      ],
+      "catalog_upper_right_lon_lat": [
+        -91.59199762902844,
+        31.48368581115079
+      ],
+      "corners_lon_lat": {
+        "lower_left": [
+          -95.72272996494692,
+          28.180066591212004
+        ],
+        "lower_right": [
+          -91.823191618454,
+          28.031317995933197
+        ],
+        "upper_right": [
+          -91.59199762902844,
+          31.483685811150796
+        ],
+        "upper_left": [
+          -95.6370997893059,
+          31.640841264889165
+        ]
+      },
+      "corner_projection_extent_error_m": [
+        0.0,
+        2.3283064365386963e-10
+      ],
+      "pixel_transform": {
+        "x": "(projected_x - x_min) / 384000 * 512",
+        "y": "512 - (projected_y - y_min) / 384000 * 512"
+      },
+      "layer_feature_counts": {
+        "land": 3,
+        "states": 3,
+        "state_boundaries": 2,
+        "coastline": 3,
+        "cities": 16,
+        "rivers": 5,
+        "lakes": 4
+      },
+      "city_labels": [
+        {
+          "name": "Houston",
+          "longitude": -95.348436,
+          "latitude": 29.741272999999996,
+          "pixel_xy": [
+            43.49900100350492,
+            280.06102051139317
+          ],
+          "label_pixel_xy": [
+            50.49900100350492,
+            274.06102051139317
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Houston",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 29.82192,
+            "longitude": -95.341925,
+            "pop_max": 4459000,
+            "scalerank": 1,
+            "featurecla": "Populated place",
+            "ne_id": 1159151485
+          }
+        },
+        {
+          "name": "Pasadena",
+          "longitude": -95.147743,
+          "latitude": 29.660862999999996,
+          "pixel_xy": [
+            69.70060301224464,
+            291.2187543483125
+          ],
+          "label_pixel_xy": [
+            76.70060301224464,
+            300.2187543483125
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Pasadena",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 29.660863,
+            "longitude": -95.147743,
+            "pop_max": 628492,
+            "scalerank": 8,
+            "featurecla": "Populated place",
+            "ne_id": 1159124429
+          }
+        },
+        {
+          "name": "Lafayette",
+          "longitude": -92.019949,
+          "latitude": 30.199977000000004,
+          "pixel_xy": [
+            468.70026789520307,
+            193.27079918302718
+          ],
+          "label_pixel_xy": [
+            461.70026789520307,
+            187.27079918302718
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Lafayette",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.199977,
+            "longitude": -92.019949,
+            "pop_max": 158214,
+            "scalerank": 6,
+            "featurecla": "Populated place",
+            "ne_id": 1159146233
+          }
+        },
+        {
+          "name": "Beaumont",
+          "longitude": -94.101683,
+          "latitude": 30.08626299999999,
+          "pixel_xy": [
+            202.43591826474338,
+            223.6557976252446
+          ],
+          "label_pixel_xy": [
+            209.43591826474338,
+            217.6557976252446
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Beaumont",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.086263,
+            "longitude": -94.101683,
+            "pop_max": 111485,
+            "scalerank": 7,
+            "featurecla": "Populated place",
+            "ne_id": 1159133119
+          }
+        },
+        {
+          "name": "Lake Charles",
+          "longitude": -93.217189,
+          "latitude": 30.226384,
+          "pixel_xy": [
+            315.0903171128627,
+            197.8704086060361
+          ],
+          "label_pixel_xy": [
+            322.0903171128627,
+            206.8704086060361
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Lake Charles",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 30.226384,
+            "longitude": -93.217189,
+            "pop_max": 83821,
+            "scalerank": 8,
+            "featurecla": "Populated place",
+            "ne_id": 1159124133
+          }
+        },
+        {
+          "name": "Alexandria",
+          "longitude": -92.445014,
+          "latitude": 31.31109800000001,
+          "pixel_xy": [
+            405.62229529823986,
+            32.21676991536964
+          ],
+          "label_pixel_xy": [
+            412.62229529823986,
+            26.21676991536964
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Alexandria",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 31.311098,
+            "longitude": -92.445014,
+            "pop_max": 76565,
+            "scalerank": 6,
+            "featurecla": "Populated place",
+            "ne_id": 1159147391
+          }
+        },
+        {
+          "name": "Freeport",
+          "longitude": -95.356877,
+          "latitude": 28.959484,
+          "pixel_xy": [
+            45.21521698248173,
+            395.6516712000404
+          ],
+          "label_pixel_xy": [
+            52.21521698248173,
+            389.6516712000404
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Freeport",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 28.959484,
+            "longitude": -95.356878,
+            "pop_max": 74892,
+            "scalerank": 6,
+            "featurecla": "Populated place",
+            "ne_id": 1159146237
+          }
+        },
+        {
+          "name": "Texas City",
+          "longitude": -94.962767,
+          "latitude": 29.410878,
+          "pixel_xy": [
+            94.61426922521278,
+            327.45253920404815
+          ],
+          "label_pixel_xy": [
+            101.61426922521278,
+            321.45253920404815
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Texas City",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 29.410878,
+            "longitude": -94.962767,
+            "pop_max": 69914,
+            "scalerank": 8,
+            "featurecla": "Populated place",
+            "ne_id": 1159124415
+          }
+        },
+        {
+          "name": "Galveston",
+          "longitude": -94.79748,
+          "latitude": 29.301143,
+          "pixel_xy": [
+            116.48336984424802,
+            342.98898063686676
+          ],
+          "label_pixel_xy": [
+            123.48336984424802,
+            351.98898063686676
+          ],
+          "source_layer": "ne_10m_populated_places_simple",
+          "source_properties": {
+            "name": "Galveston",
+            "adm0_a3": "USA",
+            "iso_a2": "US",
+            "latitude": 29.301143,
+            "longitude": -94.79748,
+            "pop_max": 68612,
+            "scalerank": 6,
+            "featurecla": "Populated place",
+            "ne_id": 1159146235
+          }
+        }
+      ],
+      "state_labels": [
+        {
+          "name": "Texas",
+          "pixel_xy": [
+            126.41491684159081,
+            214.72043841638663
+          ],
+          "placement": "representative point of the visible clipped administrative polygon"
+        },
+        {
+          "name": "Louisiana",
+          "pixel_xy": [
+            380.6123464263139,
+            147.15116282575207
+          ],
+          "placement": "representative point of the visible clipped administrative polygon"
+        }
+      ],
+      "scale_bar": {
+        "projected_meters": 50000,
+        "pixel_length": 66.66666666666667,
+        "label": "50 km grid"
+      }
+    }
+  ],
+  "overview": {
+    "png": "us_cases_overview.png",
+    "svg": "us_cases_overview.svg",
+    "canvas_pixels": [
+      512,
+      300
+    ],
+    "projected_bounds_m": [
+      -2600000,
+      -1680000,
+      2600000,
+      1366875
+    ],
+    "case_rectangles": "Identical to cases[].projected_bounds_m; colors and labels are locator styling only",
+    "geographic_source": "ne_10m_admin_1_states_provinces.geojson; same pinned commit",
+    "simplification_tolerance_m": 4000
+  }
+}

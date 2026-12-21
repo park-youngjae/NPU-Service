@@ -1,44 +1,46 @@
 # 자료 출처와 해석 범위
 
-NPU Nowcasting Explorer v0.4 · 2026-12-21
+NPU Nowcasting Explorer v0.5 · 2026-12-21
 
-이 사이트는 제공된 연구 그림과 문헌 전사값을 재생·조회하는 정적 사이트입니다. 현재 날씨의 관측·예측이나 GPU/NPU 서버 추론을 수행하지 않습니다.
+이 사이트는 제공된 연구 결과를 실제 SEVIR 지역 지도 위에 재생하는 정적 예보 모니터입니다. 화면의 REPLAY는 저장자료 재생을 뜻합니다. 화면의 역사적 UTC 시각은 현재 날씨나 추론 실행 시각이 아닙니다.
 
 ## 1. 이번 버전의 입력 자료
 
-- 직접 사용한 패키지: `NPU_Nowcasting_Explorer_v0.3.1_GitHubPages_READY.zip`.
-- 패키지의 원본 그림 6개와 기존 프레임 크롭을 사용합니다. 원본 그림은 두 모델(Large/Compact)에 대한 같은 Validation 사례 0·2·4입니다.
-- 기존 `assets/data.js`의 문헌 전사값과 조건 조회 결과를 그대로 유지합니다.
-- 기존 자료의 문헌 기준은 SUSCOM 본문 및 보충자료 revision 7, 2026-12-06입니다. 이전 패키지의 출처 기록에 따르면 두 PDF 및 연구자가 제공한 원본 PNG가 기준 자료입니다.
-- `SUSCOM_Supplementary_Data_261206.zip`과 원래의 전체 예측 배열·원본 CSV는 제공되지 않았습니다. 그 파일을 가져오거나 읽은 것으로 표시하지 않습니다.
+- 기존 패키지 `NPU_Nowcasting_Explorer_v0.3.1_GitHubPages_READY.zip`의 원본 실험 그림 6개와 프레임 크롭을 사용했습니다. 원본 그림은 Large/Compact 두 모델의 Validation 사례 0·2·4입니다.
+- v0.4의 사이트 구성과 `assets/data.js`의 문헌 전사값 및 조건 조회 결과를 유지했습니다. 문헌 기준은 SUSCOM 본문 및 보충자료 revision 7, 2026-12-06입니다.
+- v0.5에서는 공식 SEVIR 카탈로그의 해당 3개 VIL 행과 공개 원본 관측을 추가로 확인했습니다. 좌표·시각·남북 방향 확인에만 사용했습니다.
+- 지도는 Natural Earth의 실제 지리 자료를 해당 SEVIR 투영 범위에 맞춰 만들었습니다. 타일 서버나 API 키 없이 사이트에 포함된 파일로 표시합니다.
+- `SUSCOM_Supplementary_Data_261206.zip`, 원래의 GPU/NPU 예측 배열과 원본 실험 CSV는 확보하지 않았습니다.
 
-논문: *Quality-Constrained Selection of GPU and NPU Configurations for Energy-Efficient Precipitation Nowcasting* — Young-Jae Park, Kwangwoon University. 2026-12-06 자료에 기록된 상태는 Submitted입니다. 이후 심사·출판 상태를 확인한 것은 아닙니다.
+논문: *Quality-Constrained Selection of GPU and NPU Configurations for Energy-Efficient Precipitation Nowcasting* — Young-Jae Park, Kwangwoon University. 2026-12-06 자료의 상태는 Submitted입니다. 이후 심사·출판 상태를 확인한 것은 아닙니다.
 
-SEVIR attribution: Veillette, Samsi, and Mattioli, NeurIPS 2020. 데이터 정보: <https://registry.opendata.aws/sevir/>. 실험 그림은 연구자가 제공한 PNG입니다.
+SEVIR: Veillette, Samsi, and Mattioli, NeurIPS 2020. [공식 데이터 정보](https://registry.opendata.aws/sevir/), [공식 저장소](https://github.com/MIT-AI-Accelerator/eie-sevir). 실험 그림은 연구자가 제공한 PNG입니다. 지도: [Natural Earth / public domain](https://www.naturalearthdata.com/about/terms-of-use/).
 
-## 2. 세 화면 영상의 정확한 의미
+## 2. 예보 지도와 영상의 의미
 
 | 항목 | 의미 |
 | --- | --- |
-| GPU FP32 | 원본 그림의 GPU FP32 행 |
-| NPU | 원본 그림의 NPU 행 |
-| Difference | 원본 그림의 `\|NPU − GPU\|` 행 |
-| 재생 단계 | 원본 그림에 실제 수록된 t+5, t+10, t+15, t+20 |
-| 재생 길이 | 각 단계를 1.5초 유지한 6초 반복 영상 |
-| 동기화 | 세 패널을 한 MP4 프레임에 합쳐 같은 단계로 표시 |
-| VIL 표시 범위 | 정규화된 0–1 |
-| Difference 표시 범위 | 0–0.01 |
-| 원본 범위 | Validation, window 0, 동일 세 사례 × 두 모델 |
+| GPU FP32 / NPU | 원본 그림의 해당 행을 재색상화한 지도 영상 |
+| Difference | 원본 그림의 장치 간 절댓값 차이 행을 재색상화한 지도 영상 |
+| 지도 영역 | 공식 SEVIR 좌표에 따른 384 × 384 km 영역, 구면 LAEA 투영 |
+| 방향 | 원본 VIL과 대조하여 세 영상을 함께 상하 반전, 투영 북쪽을 위로 표시 |
+| 두 가지 보기 | 레이더 색상 / 같은 표시 강도 수준을 연결한 등치선 |
+| 단계 | 원본의 t+5, t+10, t+15, t+20만 재생 |
+| 시각 | 2019-01-02 00:37:55 / 01:02:55 / 01:27:55 / 01:52:55 UTC |
+| 예측 기준·lead | 입력 window 해석으로 재구성한 00:12:55 UTC와 +25 / +50 / +75 / +100분 |
+| 동기화 | GPU·NPU·Difference를 하나의 MP4 프레임으로 합성 |
+| 반복 | 각 그림 1.5초, 총 6초. 30fps의 중간 영상 프레임은 같은 그림을 반복 |
+| 표시 범위 | VIL 0–1 / Difference 0–0.01에 대응하는 근사 색상값. mm/h·dBZ가 아님 |
 
-`t+`는 예측 단계이며 분 단위가 아닙니다. 정확한 관측 시각 메타데이터가 없어 날짜·시간 조회 대신 검증된 사례 ID를 선택합니다. 사례 ID 접두어에서 임의로 날짜를 확정하지 않습니다.
+과거 대상 시각은 원본 관측과의 대응으로 확인했고, 예측 기준 시각과 lead는 입력 5개 → 예측 20개인 window 0의 해석에 따라 재구성했습니다. 카탈로그의 이벤트 기준 시각을 추론 시작 시각으로 사용하지 않았습니다. 구체적인 조건·좌표·대조 기록은 [지도와 시각 확인 기록](MAP_AND_TIME_PROVENANCE.md)에 있습니다.
 
-전체 20개 예측 단계 중 그림에 있는 4개만 재생합니다. 없는 중간 단계는 생성·보간하지 않았습니다. 같은 그림을 유지하는 영상 프레임은 시간상 새 예측 결과가 아닙니다.
+새 색상과 등치선은 **제공된 PNG의 표시용 재표현**입니다. 원시 예측값을 복원한 자료가 아닙니다. 낮은 표시 강도를 투명하게 하되 모든 모델·사례·시점에 고정된 매핑을 적용합니다. 없는 중간 예측 단계나 풍향 벡터를 생성하지 않았습니다.
 
-GPU/NPU/Difference 원본 크롭은 512×512 픽셀로 최근접 확대하여 나란히 배치합니다. 화면용 PNG spritesheet와 lossless WebP poster는 확대·배치한 그림이고, MP4는 H.264 압축 표시본입니다. 과학적 수치나 MAE를 이 렌더링·압축된 RGB 이미지에서 계산하지 않습니다.
+Difference는 기존 차이 행을 사용합니다. 색칠된 GPU와 NPU 그림을 다시 빼서 계산하지 않았습니다. 장치 사이의 출력 차이는 Ground truth에 대한 예측 오차와 다릅니다. 0.01은 표시 상한이며, 전체 자료의 관측 최댓값이나 정확도 보증값이 아닙니다.
 
-Difference는 기존 그림에 있는 차이 행을 사용합니다. GPU와 NPU의 색칠된 PNG를 다시 빼서 계산한 값이 아닙니다. 장치 사이 출력 차이는 Ground truth에 대한 예측 오차와 다릅니다. 범례의 0.01은 표시 상한이지 전체 데이터에서의 관측 최댓값이나 정확도 보증값이 아닙니다.
+MP4는 압축된 표시본이며, 일시정지·호환 재생용 PNG spritesheet와 WebP poster는 손실 없이 저장한 표시본입니다. 원래 예측 배열의 정밀도를 보존하는 수치 자료라는 뜻은 아닙니다. 이 이미지에서 새 MAE·CSI 등을 계산하지 않습니다.
 
-세 사례 모두 q=219 Ground truth support가 0이며, 극한 강수 탐지 성공 사례로 해석하지 않습니다. Ground truth를 포함한 원본 전체 그림 6개는 `assets/images/`에 있습니다.
+세 사례 모두 q=219 Ground truth support가 0이므로 극한 강수 탐지 성공 사례로 해석하지 않습니다. 원본 전체 그림 6개는 `assets/images/`에 그대로 보관했습니다.
 
 ## 3. 성능·조건 조회의 출처
 
@@ -70,6 +72,6 @@ q는 SEVIR의 encoded VIL bin이며 mm/h 또는 dBZ로 해석하지 않습니다
 
 ## 5. 공개 패키지 범위
 
-이 패키지는 사이트 코드·표시용 미디어·원본 실험 그림·안내 문서로 구성됩니다. 원고 PDF, 비공개 압축파일, 계정 정보, 원본 예측 배열이나 원본 telemetry는 포함하지 않습니다.
+패키지는 사이트 코드·표시용 미디어·원본 실험 그림·선택된 공개 카탈로그 행·지도 자산·안내 문서로 구성됩니다. 원고 PDF, 비공개 압축파일, 계정 정보, 원본 GPU/NPU 예측 배열과 telemetry, 전체 SEVIR 원시 관측은 포함하지 않습니다.
 
-측정 전사와 조건 조회 코드는 `assets/data.js`, 보조 탭 구현은 `assets/secondary.js`에 있습니다. 원본 그림이 필요하면 연구 정보 탭에서 열 수 있습니다. 웹사이트 게시만으로 이 기록 자료에 새로운 관측 시각이나 실시간 추론 기능이 추가되는 것은 아닙니다.
+`assets/data.js`는 기존 측정 전사와 조건 조회, `assets/case_catalog.js`는 지도·시각, `assets/media_manifest.json`은 새 미디어의 생성 조건과 해시를 기록합니다. 원본 그림은 자료 안내 탭 또는 원본 보기 버튼으로 열 수 있습니다.

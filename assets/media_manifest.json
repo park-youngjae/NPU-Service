@@ -1,193 +1,2408 @@
 {
-  "roles": [
-    "gpu",
-    "npu",
-    "difference"
-  ],
-  "steps": [
-    5,
-    10,
-    15,
-    20
-  ],
-  "tile_pixels": [
+  "purpose": "Display-only geographic recolouring of archived PNGs. No raw GPU/NPU recovery or new inference.",
+  "source_frames": "v0.3.1 verified PNG crops, full pixel extent retained; no trimming, re-windowing or registration modification",
+  "orientation": "Every GPU, NPU and Difference field vertically flipped before north-up map overlay",
+  "geography_reference": "assets/maps/basemap_geography.json; docs/MAP_AND_TIME_PROVENANCE.md",
+  "tile_size": [
     512,
     512
   ],
   "gap_pixels": 12,
-  "gap_rgb": [
-    12,
-    20,
-    32
-  ],
-  "video_pixels": [
+  "gap_color": "#0c1420",
+  "frame_size": [
     1560,
     512
   ],
-  "sprite_pixels": [
-    1560,
-    2048
+  "compositing_order": [
+    "basemap",
+    "display RGBA",
+    "optional display contours",
+    "transparent map labels"
   ],
-  "fps": 30,
-  "duration_seconds": 6.0,
-  "frame_count": 180,
-  "frames_per_step": 45,
-  "resize_filter": "NEAREST",
-  "temporal_interpolation": false,
-  "encoded_mp4_is_lossy": true,
-  "source_package": "NPU_Nowcasting_Explorer_v0.3.1_GitHubPages_READY.zip",
-  "source_package_sha256": "9fbf0d66908762ebfe697db0fa69673789e4b48cc979ec8c870970643a4cf201",
-  "timestamp_metadata": null,
-  "frame_meaning": "Four documented forecast steps; not minutes or live inference. Video frames repeat each source step, with no temporal interpolation.",
-  "difference_meaning": "Original figure row: absolute NPU minus GPU output difference. Not RGB-image subtraction, nor error against Ground truth.",
-  "display_ranges": {
-    "normalized_vil": [
+  "source_palette_model": {
+    "GPU_NPU": "empirical five-anchor viridis-like display path, 256 LUT entries; raw-value identity not claimed",
+    "anchors_RGB": [
+      [
+        68,
+        1,
+        84
+      ],
+      [
+        59,
+        82,
+        139
+      ],
+      [
+        33,
+        145,
+        140
+      ],
+      [
+        94,
+        201,
+        98
+      ],
+      [
+        253,
+        231,
+        37
+      ]
+    ],
+    "anchor_positions": [
       0,
+      0.25,
+      0.5,
+      0.75,
       1
     ],
-    "absolute_difference": [
-      0,
-      0.01
-    ]
+    "difference": "linear white to pure red, NOT matplotlib Reds"
+  },
+  "display_palette": {
+    "name": "custom fixed palette, not official SEVIR",
+    "GPU_NPU_stops": [
+      [
+        0,
+        "#2548a8"
+      ],
+      [
+        0.025,
+        "#246bea"
+      ],
+      [
+        0.09,
+        "#00c7ed"
+      ],
+      [
+        0.18,
+        "#19cf8b"
+      ],
+      [
+        0.32,
+        "#b9db37"
+      ],
+      [
+        0.44,
+        "#ffe23d"
+      ],
+      [
+        0.56,
+        "#ff9b32"
+      ],
+      [
+        0.72,
+        "#f54c44"
+      ],
+      [
+        1,
+        "#db1e76"
+      ]
+    ],
+    "difference_stops": [
+      [
+        0,
+        "#ffd0e7"
+      ],
+      [
+        0.15,
+        "#f963a4"
+      ],
+      [
+        0.4,
+        "#f3316b"
+      ],
+      [
+        1,
+        "#d71642"
+      ]
+    ],
+    "GPU_NPU_alpha": ".93*clip((display_fraction-.020)/.30,0,1)^.65",
+    "difference_alpha": ".90*clip((display_fraction-.010)/.25,0,1)^.65",
+    "invalid_color_mask": "nearest-LUT Euclidean RGB distance>12 -> alpha0",
+    "spatial_resize": "nearest neighbour, full source image to 512px square",
+    "fixed_for_all_models_cases_steps": true
+  },
+  "contour_style": {
+    "fill_alpha_multiplier": 0.29,
+    "GPU_NPU_levels": [
+      0.04,
+      0.08,
+      0.12,
+      0.2,
+      0.3,
+      0.45,
+      0.6,
+      0.8
+    ],
+    "difference_levels": [
+      0.04,
+      0.08,
+      0.12,
+      0.2,
+      0.3,
+      0.45,
+      0.6,
+      0.8
+    ],
+    "levels_unit": "approximate source-display fraction, not physical forecast measurement",
+    "GPU_NPU_line_opacity": 0.8823529411764706,
+    "difference_line_opacity": 0.803921568627451,
+    "width_px_GPU_NPU": 1,
+    "width_px_difference": 0.6666666666666666,
+    "line_antialias_supersampling": 3,
+    "small_path_filter": false,
+    "temporal_interpolation": false
+  },
+  "basemap_sha256": {
+    "case_000_basemap.png": "2f22c9c881a228ade605c003dc831a83d0f64858f85ec89d7c9be360881177c3",
+    "case_000_labels.png": "58149fef868a2441bed9896ab39c00228cd70113061e1184206b9a5c322c6f3d",
+    "case_002_basemap.png": "bbec1ef2967e58de95e0adcbde11d79764230b639c0c1d0d1f5d63145b955e13",
+    "case_002_labels.png": "d77b88e56a62370c38a2322df3cfa0f085f94d549953eda98dbdbbc0264474a3",
+    "case_004_basemap.png": "7194c7bf12db5c747b8ceadba3e36cb2b1aad8802ec4db10d087172c4027a53d",
+    "case_004_labels.png": "f6225137821795db13aa2cc3a53af24fa35cc0016c8e6830993b988ccc63ccb6"
+  },
+  "source_image_sha256": {
+    "large18_case_000_gpu_step5.png": "7640d1ba1ab068f0e4c402b8447d18ebf9a8c398c6963a7b5814d699865b0857",
+    "large18_case_000_gpu_step10.png": "b76e6aded95882ec168af3fa41ba22912dffe344cdbd89b7ed62d5def4df1923",
+    "large18_case_000_gpu_step15.png": "501c50cc4bc8dc9b8ab32e14bd368546b33ef999703fd5e31c5e7428ff6ef5d2",
+    "large18_case_000_gpu_step20.png": "3cfcc518d10d658a018d5025a044d111489d82fa9b484eb0fdf13e78ef8f8a42",
+    "large18_case_000_npu_step5.png": "0bacffdb33532ada3067c3011394e53cf188393246428fc0925ff8e84962a049",
+    "large18_case_000_npu_step10.png": "9150d33d516d47830806d44bcd417bd0ca424180813b5be3e915c465ee1a8b2e",
+    "large18_case_000_npu_step15.png": "db1aab9454366f8df5dac045ea3a1a6a434523f62676cc1afb4b1b7a9750ff48",
+    "large18_case_000_npu_step20.png": "7a9434f487d0e9600731a497ad16300bc2de69d79685fed547d214d540471c01",
+    "large18_case_000_difference_step5.png": "8d6e78c820365dc10b2b994dde180408b2991f20ae566ef54b4a9891833b4f7a",
+    "large18_case_000_difference_step10.png": "d1036ad01fbe25096fe28bb9dedcf398f92cbe86aa68ed7aea31d00346980309",
+    "large18_case_000_difference_step15.png": "69506308059e53e9178c45cf4307757b72267eb7b56a5d58fa53972e54c54055",
+    "large18_case_000_difference_step20.png": "e193d6711d2c106e3204fcee5c3565b1fef1af9a9a8d6a619a056435ecaeff8e",
+    "large18_case_002_gpu_step5.png": "3b84503d7fe082e260c7a6c2287e4b79332fbfcd8f2196e532105ea88edd857e",
+    "large18_case_002_gpu_step10.png": "d15b58a77eacb4d880dc2079635ac144a39b5a3348b719907cc807ac7495229f",
+    "large18_case_002_gpu_step15.png": "6d5040986abac5a857d9df2f919c374a3e81af247f4ff174e8e90b6e46fcc814",
+    "large18_case_002_gpu_step20.png": "9d19179c7b4f1bf7b983f46dfaf5c436a448c53b87cd765e1678b9c1dfad974f",
+    "large18_case_002_npu_step5.png": "9001ae21a0cf952cede2f6ff87efd9d0b12dc06d637b583c2c42f9ac6e601d2c",
+    "large18_case_002_npu_step10.png": "4572939fa06339350fc85b8206b3cc0c6d5473abb748ac8e3e651cec3adf3483",
+    "large18_case_002_npu_step15.png": "933a1418d3641bf1f5a1927bf07237dab67efcb847b2e12f08f67ee8ef0c462b",
+    "large18_case_002_npu_step20.png": "2c402b3cbe699285af020a921cff406df43d8db5bede7f2e146832c16d8d1915",
+    "large18_case_002_difference_step5.png": "38d727deb546f91073b1961ff25d51b891d404e51e631e3ed51d2437e31568d3",
+    "large18_case_002_difference_step10.png": "d6219e6bda02869895ce74c965113371b6bcb8ac30ebccb2370e2c58b0a86aba",
+    "large18_case_002_difference_step15.png": "dd051f0676d56e9584e9e6b63c27b4fb525dcaef2494525f17a3b3555edf8d63",
+    "large18_case_002_difference_step20.png": "86a79c25bf5f1f3096522953dc170cef638b414c12e8050a252fa4bc7470b760",
+    "large18_case_004_gpu_step5.png": "0a8d0625d593c24d0caae04c038cbd30f7d1f58a4ab0d8401f7862d934243a9e",
+    "large18_case_004_gpu_step10.png": "30dadcaed3b9e8b44c8e58450b223376fb3555509af15d566e2e0a5defaf1d98",
+    "large18_case_004_gpu_step15.png": "8877e33e4882da4c428e045d1a2efa1d64f35a001aea8ba21d5d194af0ddb204",
+    "large18_case_004_gpu_step20.png": "c8da3008d2ed4033df57b96a021ba200a1dc155ab17f2a5b1c40c0092a03393e",
+    "large18_case_004_npu_step5.png": "cc474c82f7fcb143241c50e5c1deb3ee74580380e0a17178dc905559618a9c77",
+    "large18_case_004_npu_step10.png": "4bc8540d73ed317a6f13f892b82fb4175d7121c9aa3f66180e83e1a0a83ef348",
+    "large18_case_004_npu_step15.png": "8fdeb7dce7ffd61cba42ad03d5b184c9d4a2379bfb70dc62318ac52188dc3056",
+    "large18_case_004_npu_step20.png": "cb0b4165d243c1b6ede5907c497e21535230d0f90aaadbe82443bbbe8db6c3bb",
+    "large18_case_004_difference_step5.png": "05f49b1f90705135351e7613dc87275018a2b43512a3737cebdc5dc61c9e5269",
+    "large18_case_004_difference_step10.png": "fce6215e604c1d5af5d24fa42199eecf2e845cced994a1a3fdeed6bebba0905b",
+    "large18_case_004_difference_step15.png": "ed25a40d94e92a04484aadbaf78ed5b8d6987bf447e00cbb689fa3283f8ff6a9",
+    "large18_case_004_difference_step20.png": "3c34c5f039509de05c870c731c9ccb9711b147a335067f57d2521cf1ac2a02e5",
+    "small26_case_000_gpu_step5.png": "473b33d1d71e84e987ec4799d4f02ab46540be70435ae4efef3cb56d22b943d8",
+    "small26_case_000_gpu_step10.png": "5756bac18f2e92b159577cee9db00ea264d1354d4374412897246a721036bfee",
+    "small26_case_000_gpu_step15.png": "ba5c26056bbca61c532b376c9ba333ab445de5826e9a4ce9ba09d8640e39da54",
+    "small26_case_000_gpu_step20.png": "74e9094a4a485ee8b210599c5581108fc638dea2c5421869a6121373024896e0",
+    "small26_case_000_npu_step5.png": "36fc925ed1a7e64fbcf808b4771745715b6174edfe2bade572216ddd9aa2631e",
+    "small26_case_000_npu_step10.png": "f2b3c98f61c933738968bc3357f6defa1a33bd23f0a2f1ed9a635380ad571a42",
+    "small26_case_000_npu_step15.png": "bded0634cb0004b5acf0455a7b951ec8947b5f61ef55a0bec1abc4c729398bed",
+    "small26_case_000_npu_step20.png": "58d1c9a513e3755782c2d512a681b17b99e9dfcad21c8d09b3e78e5a786a2f1e",
+    "small26_case_000_difference_step5.png": "1d575f403b0039e07c53335e121b13f52c63775fcf68035ded9fd85506f28ad5",
+    "small26_case_000_difference_step10.png": "26c8b195accdef28f92eb4bb5758de36ee66a694ad44e21a7927e78eea7f02d6",
+    "small26_case_000_difference_step15.png": "a8c63623824765beba108264d94ca4a12e567fed278b2ff3d8fc65ae73860c48",
+    "small26_case_000_difference_step20.png": "ff8d0c400b71c77814a6df72b4fb812f6b04e669417f4f0a45ab6bc86849bc41",
+    "small26_case_002_gpu_step5.png": "9d046595fc9b40a1e7b65849bf426ee77b0dc70a9eb3d97b9c253f901dabcec3",
+    "small26_case_002_gpu_step10.png": "302546b83e395e328c653b0f847d5cb7a5237dd01bbf258a810efd9a65dd43c6",
+    "small26_case_002_gpu_step15.png": "4cdfa2430b05bb137a9b0337f8e1b6077058fcd8245780f33e7799732e433a12",
+    "small26_case_002_gpu_step20.png": "052716a104c7e3857c9d048fa10bd57be42a64606c826760ed8d49edfba00214",
+    "small26_case_002_npu_step5.png": "502b97d0066f4f2f446789569cef6ddf935a3d241a89284fca46772253a7a2d1",
+    "small26_case_002_npu_step10.png": "b30e58e36ae978d1c84a0d50426686bf0f2f51c1668b7050424be5fd93488619",
+    "small26_case_002_npu_step15.png": "0abc7a60a6a1fe57c7faad3fa9882f2ec2230fc58bd069a1cd5f8769ac242644",
+    "small26_case_002_npu_step20.png": "58e541b62d44a39a59eacbd0722f27c0671ccfe199065a6590a8141290bbf2c2",
+    "small26_case_002_difference_step5.png": "abe91a26fdb6ca25af0d73868990bdd16ca7f8a932986aec77aa33a85430e088",
+    "small26_case_002_difference_step10.png": "1bcde0e7f5413f57601fed16fcded9b79aa31e18dcf757adebab6ba35e4127a6",
+    "small26_case_002_difference_step15.png": "38c5f5e4fb600e8211500c6b95a4a8f06be8f7ca3b452d19fdf898cc5c91445b",
+    "small26_case_002_difference_step20.png": "a5fbe833f641ab3bda87d22bd73ea0db32cbcb694202ef774cef75b4933b2471",
+    "small26_case_004_gpu_step5.png": "60f1c714cd341f13aae4ad47ad10d5de5fcdb3e4875fd1215c137a40389fe2eb",
+    "small26_case_004_gpu_step10.png": "65c347aa5df2090d898264f90abee54bb6e7108fed232bca7a428ae6649b3ee8",
+    "small26_case_004_gpu_step15.png": "a872cb4ad9328a8a777227cf0db1d0c23e6136aed85c5f0801cfca8bb5928f62",
+    "small26_case_004_gpu_step20.png": "e7aa34dacc285f78cb46d22ef1ced19575dba2828a448e7d6d238a82190d3e8b",
+    "small26_case_004_npu_step5.png": "6a60b0d217b513b2937cc1d50b932a8ecff75080eb1fecfea72754acd6cb5ee9",
+    "small26_case_004_npu_step10.png": "e7ec8da6a58b7fef877258d7c532f91271eda2c2a31382e6ee1cac94a16b41bf",
+    "small26_case_004_npu_step15.png": "ccba8c257db5d1183a36f553e2fe1b31d55c9c307404e4afa30d283c815bb896",
+    "small26_case_004_npu_step20.png": "ec7031bb62b2d5b734594a03b885200893bf25ed57705313c246b9a80b9404e5",
+    "small26_case_004_difference_step5.png": "8afa02e095ee19b170534b1f1f0ddd1d8c48910d2b10adbda9c9c542df6a372c",
+    "small26_case_004_difference_step10.png": "4547e46c9a0102ae2a00336ab3911bdcc9eba7b29452d696a6ed0a02bba08e2e",
+    "small26_case_004_difference_step15.png": "3074b6ef8c51c3c6260d68b6d7509135e9d18d28f3d78d434f71bcf68a82575f",
+    "small26_case_004_difference_step20.png": "8f13c5d909655b4da2a870734d06f5beef8a7e1929a0794200b14cf77fae393b"
   },
   "clips": [
     {
-      "base": "large18_case_000",
-      "mp4": "assets/media/large18_case_000.mp4",
-      "poster": "assets/media/large18_case_000_poster.webp",
-      "frames": "assets/media/large18_case_000_frames.png",
-      "original": "assets/images/large18_case_000.png",
-      "sizes_bytes": {
-        "mp4": 336816,
-        "poster": 52010,
-        "frames": 292494,
-        "original": 645835
+      "key": "large18_case_000",
+      "style": "contour",
+      "case": "000",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
       },
-      "event_id": "R19010201527419",
-      "window": 0,
-      "split": "Validation",
-      "model": "Large",
-      "sha256": {
-        "mp4": "df2d55bf627c28d1c7e50d21641bcabd7cb89ba0f8bc4e4cf8a557dc0095a604",
-        "poster": "7fb3b201b299b1d9a6cd3d5a8da6ce7d3142b36469fd9170d3143adfe5c6f787",
-        "frames": "744926b9c9a4f6eb446162311cdfa762235f25d9045c26b6224cb0312051865b",
-        "original": "1e9136c8e97a2640c814848e0d8e3682c576b7675e23badfed83e7264b4bbaa9"
-      }
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 16
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2319,
+              "contour_paths": 16
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 1254
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2485,
+              "contour_paths": 8
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2289,
+              "contour_paths": 8
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1467
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 6
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2248,
+              "contour_paths": 5
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1725
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 6
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2523,
+              "contour_paths": 4
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1897
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/contour_large18_case_000.mp4",
+          "bytes": 644564,
+          "sha256": "ee1a6e528f8e05c9c52339ce224cb8377ad0d34aa14980155be5464b4f07da24"
+        },
+        {
+          "path": "assets/media/contour_large18_case_000_poster.webp",
+          "bytes": 254354,
+          "sha256": "0b07a33b592d93a99102b9680bf2217ec766319e4e216def48c115bd0ef6c94a"
+        },
+        {
+          "path": "assets/media/contour_large18_case_000_frames.png",
+          "bytes": 1842183,
+          "sha256": "398c849952295d0330becec9b3b8ad33bc7dd698233d8b8287114f3e767cc219"
+        }
+      ]
     },
     {
-      "base": "large18_case_002",
-      "mp4": "assets/media/large18_case_002.mp4",
-      "poster": "assets/media/large18_case_002_poster.webp",
-      "frames": "assets/media/large18_case_002_frames.png",
-      "original": "assets/images/large18_case_002.png",
-      "sizes_bytes": {
-        "mp4": 367150,
-        "poster": 59456,
-        "frames": 353902,
-        "original": 720989
+      "key": "large18_case_000",
+      "style": "radar",
+      "case": "000",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
       },
-      "event_id": "R19010201527432",
-      "window": 0,
-      "split": "Validation",
-      "model": "Large",
-      "sha256": {
-        "mp4": "245d833eb65e0d882aaba50e8178291399ea9e439f6d702123b8a9cd79b284a2",
-        "poster": "f8e32cf5f1307799ba1a2a919d0d1932453aba2aba05b08989c0006a0ab35825",
-        "frames": "ab063deb8b1b7fcea34440550e47125a68750b938ef02654cd2f3c2cf3a3ed28",
-        "original": "732ac16e6295c20f165156675d23de7fa500b32420d9fb26263daeaec69a0190"
-      }
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2319,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2485,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2289,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2248,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2523,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/radar_large18_case_000.mp4",
+          "bytes": 425715,
+          "sha256": "fbf4fdfa7bdb462d5983afcea0561d1126e522735f0d0cb7520066878bd4c3e6"
+        },
+        {
+          "path": "assets/media/radar_large18_case_000_poster.webp",
+          "bytes": 66750,
+          "sha256": "7c3fdaae2a962933c70b021cfb812fa825b13b1fb71912684b13987055d0ab04"
+        },
+        {
+          "path": "assets/media/radar_large18_case_000_frames.png",
+          "bytes": 604080,
+          "sha256": "45be969829419f8a628dc9aeea00e51ad6a1dc3b1b13cf542cc08ae11489e7b1"
+        }
+      ]
     },
     {
-      "base": "large18_case_004",
-      "mp4": "assets/media/large18_case_004.mp4",
-      "poster": "assets/media/large18_case_004_poster.webp",
-      "frames": "assets/media/large18_case_004_frames.png",
-      "original": "assets/images/large18_case_004.png",
-      "sizes_bytes": {
-        "mp4": 340813,
-        "poster": 50740,
-        "frames": 313887,
-        "original": 651791
+      "key": "large18_case_002",
+      "style": "contour",
+      "case": "002",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
       },
-      "event_id": "R19010201527434",
-      "window": 0,
-      "split": "Validation",
-      "model": "Large",
-      "sha256": {
-        "mp4": "f093864c5cfa29cf64dfa6156a028970fd8f1dffaa904acbe6ed74baede17a72",
-        "poster": "51c3bf9df39be2212b07a30391aecb430ffdb53495b030f7191b01501d19212e",
-        "frames": "0add9da92e71dbf8e434b3c128c21e0bda17952c0dc1a4cdd091168b7625fe00",
-        "original": "79269f0e153a0dde3cfb62519d3a80da81c7c4b20f8d2b1e4455c8641a97e0e7"
-      }
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 47
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2356,
+              "contour_paths": 48
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 1008
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2667,
+              "contour_paths": 26
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2595,
+              "contour_paths": 26
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1481
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 13
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2412,
+              "contour_paths": 12
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1625
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 9
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2668,
+              "contour_paths": 9
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1620
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/contour_large18_case_002.mp4",
+          "bytes": 729708,
+          "sha256": "25e93d6f292cf218dea66bc8bef1cd7e3c30697dffbe1e523fa0de43e93ccee7"
+        },
+        {
+          "path": "assets/media/contour_large18_case_002_poster.webp",
+          "bytes": 338122,
+          "sha256": "8fddcafe5b563d4c8284760dfd8595b27ade3c3c99ccf1a2409987b528bc9935"
+        },
+        {
+          "path": "assets/media/contour_large18_case_002_frames.png",
+          "bytes": 2225596,
+          "sha256": "af9785194a5e18878e6ac7ca5215a1072a7299bb7017999765390e4e03775ae9"
+        }
+      ]
     },
     {
-      "base": "small26_case_000",
-      "mp4": "assets/media/small26_case_000.mp4",
-      "poster": "assets/media/small26_case_000_poster.webp",
-      "frames": "assets/media/small26_case_000_frames.png",
-      "original": "assets/images/small26_case_000.png",
-      "sizes_bytes": {
-        "mp4": 329686,
-        "poster": 47820,
-        "frames": 286527,
-        "original": 644632
+      "key": "large18_case_002",
+      "style": "radar",
+      "case": "002",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
       },
-      "event_id": "R19010201527419",
-      "window": 0,
-      "split": "Validation",
-      "model": "Compact",
-      "sha256": {
-        "mp4": "6e55269b5f666689b7f79ab2b6cc808e267763492a9eb99f1dbb200168fc608d",
-        "poster": "0c2716860a3e37e4561fed53df3bf389eeb99e650a8561be1d0a62583b97b163",
-        "frames": "806baf12688f416e19b67bef1a9ca32a18c26497b2fda697fd5e1d0b5bab6a80",
-        "original": "a781afdfc2b135425bc0c1aed34f44068a8579028f8b13aae235483513d01a7a"
-      }
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2356,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2667,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2595,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2412,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2668,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/radar_large18_case_002.mp4",
+          "bytes": 488203,
+          "sha256": "c53e7de6a685a7be43e383323964e4cd4fdd03ca15a52a43b6b7f94ae7840bfa"
+        },
+        {
+          "path": "assets/media/radar_large18_case_002_poster.webp",
+          "bytes": 103024,
+          "sha256": "208deb69f44c32898def13ee45779cc58f08d77d87774e20ddb142bfd87dc2c7"
+        },
+        {
+          "path": "assets/media/radar_large18_case_002_frames.png",
+          "bytes": 833527,
+          "sha256": "ea1c55bea4bdd1959e0fc98752513ecb40b05f9461c9f454c920a26cab9a606b"
+        }
+      ]
     },
     {
-      "base": "small26_case_002",
-      "mp4": "assets/media/small26_case_002.mp4",
-      "poster": "assets/media/small26_case_002_poster.webp",
-      "frames": "assets/media/small26_case_002_frames.png",
-      "original": "assets/images/small26_case_002.png",
-      "sizes_bytes": {
-        "mp4": 349644,
-        "poster": 58290,
-        "frames": 338869,
-        "original": 713517
+      "key": "large18_case_004",
+      "style": "contour",
+      "case": "004",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
       },
-      "event_id": "R19010201527432",
-      "window": 0,
-      "split": "Validation",
-      "model": "Compact",
-      "sha256": {
-        "mp4": "41fdcbae3252412cb877883b11cd761feb8c3f3747c11846fa601c7b961ae472",
-        "poster": "afd73754dc18823f9100c2b591e950befafbb7f96eb79bf72e79b3cac48bb7c4",
-        "frames": "5a2c490f89ef75128f223077f1f798bfe4e210af7614c59cfa578c120e86aaf4",
-        "original": "70f853961322ede62bfd698ef6640337a1028991ccad4f3a99ae279ccde607fa"
-      }
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 16
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2377,
+              "contour_paths": 15
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 738
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2718,
+              "contour_paths": 8
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2635,
+              "contour_paths": 8
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1301
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 10
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2359,
+              "contour_paths": 11
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1509
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 7
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2620,
+              "contour_paths": 7
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1651
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/contour_large18_case_004.mp4",
+          "bytes": 606387,
+          "sha256": "b2a6b2f4f56f0a79adb72823764e61e484202027924f12d6847ad65d5e10ee03"
+        },
+        {
+          "path": "assets/media/contour_large18_case_004_poster.webp",
+          "bytes": 192460,
+          "sha256": "1698cda1bc80e7a3816fee57e5d7bf0cad4dd144f40becb5e2425d2d20b73a65"
+        },
+        {
+          "path": "assets/media/contour_large18_case_004_frames.png",
+          "bytes": 1826383,
+          "sha256": "b848a6910037daf702aa8348f178123ae54c3b499b0e737f1c4b4071b9aa0560"
+        }
+      ]
     },
     {
-      "base": "small26_case_004",
-      "mp4": "assets/media/small26_case_004.mp4",
-      "poster": "assets/media/small26_case_004_poster.webp",
-      "frames": "assets/media/small26_case_004_frames.png",
-      "original": "assets/images/small26_case_004.png",
-      "sizes_bytes": {
-        "mp4": 341922,
-        "poster": 53064,
-        "frames": 309014,
-        "original": 649032
+      "key": "large18_case_004",
+      "style": "radar",
+      "case": "004",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
       },
-      "event_id": "R19010201527434",
-      "window": 0,
-      "split": "Validation",
-      "model": "Compact",
-      "sha256": {
-        "mp4": "f813c15bd657a9161215243be37f2a59dddb23407d7621f0869d09701855880e",
-        "poster": "d9735fd97c7a236c3f595169f75158499c1b284b2deb4b83e2562d8df6326db9",
-        "frames": "1461a58c76d0186dffe288af87b359b214ecbc4fa979bea7a98dc41f28f1392b",
-        "original": "608821c4ea41ab588b479d88baae689e8cdabc7d3cd986ba59ea2fc44daed998"
-      }
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2377,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2718,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2635,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2359,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2620,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/radar_large18_case_004.mp4",
+          "bytes": 442230,
+          "sha256": "1ac696d09cfb68016554a6b62d57971210cb385c2e2d56f069c88d1b3caaf4f1"
+        },
+        {
+          "path": "assets/media/radar_large18_case_004_poster.webp",
+          "bytes": 81382,
+          "sha256": "6953d79ef2ba0ce61d72d7286c48f2c16878186095cf9940ffe2acfad4163d26"
+        },
+        {
+          "path": "assets/media/radar_large18_case_004_frames.png",
+          "bytes": 749355,
+          "sha256": "4d46de17e35b4009b4604cfaf22319a84cde72b1a86bf83851008c77eb63affb"
+        }
+      ]
+    },
+    {
+      "key": "small26_case_000",
+      "style": "contour",
+      "case": "000",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
+      },
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 18
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2292,
+              "contour_paths": 19
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 608
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2484,
+              "contour_paths": 7
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2269,
+              "contour_paths": 13
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1111
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 6
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2211,
+              "contour_paths": 9
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1676
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 11
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2496,
+              "contour_paths": 8
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1798
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/contour_small26_case_000.mp4",
+          "bytes": 573989,
+          "sha256": "fc5a3d22872082d2ee95f058b4632c6539eb5d4cd4de3b2dfdf23e4b1090478f"
+        },
+        {
+          "path": "assets/media/contour_small26_case_000_poster.webp",
+          "bytes": 137690,
+          "sha256": "882c6f6d9b7de13caa3cd485f3c347f4831dc4a400dd61b51003cad58cc57abf"
+        },
+        {
+          "path": "assets/media/contour_small26_case_000_frames.png",
+          "bytes": 1517862,
+          "sha256": "9412799127e1125cda4d4f8c9093ba9b6111e4cc817d2d7d4898cb8f4355ab00"
+        }
+      ]
+    },
+    {
+      "key": "small26_case_000",
+      "style": "radar",
+      "case": "000",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
+      },
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2292,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2484,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2269,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2211,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2496,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/radar_small26_case_000.mp4",
+          "bytes": 433351,
+          "sha256": "6c3814f5e7fed89b089ec6e8456ad31ccf0137670543a0056138d2b6a53a6279"
+        },
+        {
+          "path": "assets/media/radar_small26_case_000_poster.webp",
+          "bytes": 58536,
+          "sha256": "365abd8d64933abfdcf8e197e79fde37ee0091fa668edabe134da93be847721e"
+        },
+        {
+          "path": "assets/media/radar_small26_case_000_frames.png",
+          "bytes": 576722,
+          "sha256": "e1a8c54e4fb98d8ff5967d99fc6261121c168ef88a7904b0ce2227e64c0893c9"
+        }
+      ]
+    },
+    {
+      "key": "small26_case_002",
+      "style": "contour",
+      "case": "002",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
+      },
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 52
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2362,
+              "contour_paths": 54
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 746
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2662,
+              "contour_paths": 18
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2583,
+              "contour_paths": 18
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 675
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 10
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2210,
+              "contour_paths": 10
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 731
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 8
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 8
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 860
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/contour_small26_case_002.mp4",
+          "bytes": 594190,
+          "sha256": "b02eed7ccc605f2b64412be19b9ec2607930f1a784dd590ebd34d1d30ff6ea94"
+        },
+        {
+          "path": "assets/media/contour_small26_case_002_poster.webp",
+          "bytes": 296574,
+          "sha256": "71eecd3b1f017baec04c55475ea143350ab3e36c9a9f0905eeb0e6384db90304"
+        },
+        {
+          "path": "assets/media/contour_small26_case_002_frames.png",
+          "bytes": 1608668,
+          "sha256": "34e96d71e08b1a162950761050c34b72a63da5c803064d8b6bcfa727b6f119b2"
+        }
+      ]
+    },
+    {
+      "key": "small26_case_002",
+      "style": "radar",
+      "case": "002",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
+      },
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2362,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2662,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2583,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2210,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/radar_small26_case_002.mp4",
+          "bytes": 502701,
+          "sha256": "a8cb2a10639afec0c9b1e7ddf30d81884263fbb1d3636a6617a95069d4d81fb6"
+        },
+        {
+          "path": "assets/media/radar_small26_case_002_poster.webp",
+          "bytes": 97844,
+          "sha256": "76c08496a04d18cc38c622f928b36a9d6e0bad3e7f2d907528bf1c4e51ef7df0"
+        },
+        {
+          "path": "assets/media/radar_small26_case_002_frames.png",
+          "bytes": 754822,
+          "sha256": "16cb865f1e43fa277fd443f91162efb72ad2d2cf9b10fc4c3ebe34f08f2e566d"
+        }
+      ]
+    },
+    {
+      "key": "small26_case_004",
+      "style": "contour",
+      "case": "004",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
+      },
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 21
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2310,
+              "contour_paths": 22
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 1004
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2718,
+              "contour_paths": 10
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2559,
+              "contour_paths": 10
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1277
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 5
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2266,
+              "contour_paths": 6
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1481
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 5
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2493,
+              "contour_paths": 7
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 1453
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/contour_small26_case_004.mp4",
+          "bytes": 597006,
+          "sha256": "a68de4ac57dfdb746dc8e04c621b7bce3c09dcaafdd7d6a169e9b27c33a2725c"
+        },
+        {
+          "path": "assets/media/contour_small26_case_004_poster.webp",
+          "bytes": 228906,
+          "sha256": "2d8cd6f39c1a21c8fe16ab76507013e0348dbbda5883dd7b0dfdd80c592cab98"
+        },
+        {
+          "path": "assets/media/contour_small26_case_004_frames.png",
+          "bytes": 1798677,
+          "sha256": "8a57a9e602eecf80dbebe1f7eb2e29f1442133f00d0ef3d5a6c5944de3da1395"
+        }
+      ]
+    },
+    {
+      "key": "small26_case_004",
+      "style": "radar",
+      "case": "004",
+      "duration": 6,
+      "frameDuration": 1.5,
+      "width": 1560,
+      "height": 512,
+      "steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "probe": {
+        "codec_name": "h264",
+        "width": 1560,
+        "height": 512,
+        "pix_fmt": "yuv420p",
+        "avg_frame_rate": "30/1",
+        "duration": "6.000000",
+        "nb_frames": "180"
+      },
+      "faststart": true,
+      "decoded_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_details": [
+        {
+          "step": 5,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2310,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2144,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 10,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2718,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2559,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 15,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2452,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2266,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        },
+        {
+          "step": 20,
+          "roles": {
+            "gpu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2756,
+              "contour_paths": 0
+            },
+            "npu": {
+              "source_shape": [
+                309,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2493,
+              "contour_paths": 0
+            },
+            "difference": {
+              "source_shape": [
+                308,
+                308,
+                3
+              ],
+              "masked_RGB_pixels": 2448,
+              "contour_paths": 0
+            }
+          }
+        }
+      ],
+      "files": [
+        {
+          "path": "assets/media/radar_small26_case_004.mp4",
+          "bytes": 440170,
+          "sha256": "70ba65409be6ea071e82cea83ae09300260eed54ec616bdd452da40206c5b92f"
+        },
+        {
+          "path": "assets/media/radar_small26_case_004_poster.webp",
+          "bytes": 86422,
+          "sha256": "018754ec6124c79faf5994eaabce17c4d07ebde73aa7646e9b031b61d8648064"
+        },
+        {
+          "path": "assets/media/radar_small26_case_004_frames.png",
+          "bytes": 753204,
+          "sha256": "e903c7e66e73dde2a1a410026a23b02aaf51f65db1382ef26c6e00732952ff4e"
+        }
+      ]
     }
-  ]
+  ],
+  "scales": [
+    {
+      "path": "assets/media/radar_scale.png",
+      "bytes": 385,
+      "sha256": "0127fdc84c1b5aefa2b27d5ebc1f807ecad5a1437ee3ddf4d18b34466e304558"
+    },
+    {
+      "path": "assets/media/difference_scale.png",
+      "bytes": 316,
+      "sha256": "c982270bfa964dfd9cac60d42198508bb4e5ffa3cd5d26065d0f0350d50e31a1"
+    }
+  ],
+  "checks": {
+    "clips": 12,
+    "new_media_files": 38,
+    "source_steps": [
+      5,
+      10,
+      15,
+      20
+    ],
+    "seconds_per_step": 1.5,
+    "frames_per_second": 30,
+    "frames_per_clip": 180,
+    "duration_seconds": 6,
+    "audio": false,
+    "all_files_below_GitHub_web_25MiB_limit": true,
+    "lossless_poster_and_sprite_pixel_equality": true,
+    "decoded_sample_order_verified": true,
+    "north_up_maps_vertical_flip_applied": true
+  },
+  "version": "0.5",
+  "time_reference": "assets/case_catalog.js; derived reference time, matched historical target times"
 }
