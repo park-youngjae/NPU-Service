@@ -1,0 +1,193 @@
+{
+  "roles": [
+    "gpu",
+    "npu",
+    "difference"
+  ],
+  "steps": [
+    5,
+    10,
+    15,
+    20
+  ],
+  "tile_pixels": [
+    512,
+    512
+  ],
+  "gap_pixels": 12,
+  "gap_rgb": [
+    12,
+    20,
+    32
+  ],
+  "video_pixels": [
+    1560,
+    512
+  ],
+  "sprite_pixels": [
+    1560,
+    2048
+  ],
+  "fps": 30,
+  "duration_seconds": 6.0,
+  "frame_count": 180,
+  "frames_per_step": 45,
+  "resize_filter": "NEAREST",
+  "temporal_interpolation": false,
+  "encoded_mp4_is_lossy": true,
+  "source_package": "NPU_Nowcasting_Explorer_v0.3.1_GitHubPages_READY.zip",
+  "source_package_sha256": "9fbf0d66908762ebfe697db0fa69673789e4b48cc979ec8c870970643a4cf201",
+  "timestamp_metadata": null,
+  "frame_meaning": "Four documented forecast steps; not minutes or live inference. Video frames repeat each source step, with no temporal interpolation.",
+  "difference_meaning": "Original figure row: absolute NPU minus GPU output difference. Not RGB-image subtraction, nor error against Ground truth.",
+  "display_ranges": {
+    "normalized_vil": [
+      0,
+      1
+    ],
+    "absolute_difference": [
+      0,
+      0.01
+    ]
+  },
+  "clips": [
+    {
+      "base": "large18_case_000",
+      "mp4": "assets/media/large18_case_000.mp4",
+      "poster": "assets/media/large18_case_000_poster.webp",
+      "frames": "assets/media/large18_case_000_frames.png",
+      "original": "assets/images/large18_case_000.png",
+      "sizes_bytes": {
+        "mp4": 336816,
+        "poster": 52010,
+        "frames": 292494,
+        "original": 645835
+      },
+      "event_id": "R19010201527419",
+      "window": 0,
+      "split": "Validation",
+      "model": "Large",
+      "sha256": {
+        "mp4": "df2d55bf627c28d1c7e50d21641bcabd7cb89ba0f8bc4e4cf8a557dc0095a604",
+        "poster": "7fb3b201b299b1d9a6cd3d5a8da6ce7d3142b36469fd9170d3143adfe5c6f787",
+        "frames": "744926b9c9a4f6eb446162311cdfa762235f25d9045c26b6224cb0312051865b",
+        "original": "1e9136c8e97a2640c814848e0d8e3682c576b7675e23badfed83e7264b4bbaa9"
+      }
+    },
+    {
+      "base": "large18_case_002",
+      "mp4": "assets/media/large18_case_002.mp4",
+      "poster": "assets/media/large18_case_002_poster.webp",
+      "frames": "assets/media/large18_case_002_frames.png",
+      "original": "assets/images/large18_case_002.png",
+      "sizes_bytes": {
+        "mp4": 367150,
+        "poster": 59456,
+        "frames": 353902,
+        "original": 720989
+      },
+      "event_id": "R19010201527432",
+      "window": 0,
+      "split": "Validation",
+      "model": "Large",
+      "sha256": {
+        "mp4": "245d833eb65e0d882aaba50e8178291399ea9e439f6d702123b8a9cd79b284a2",
+        "poster": "f8e32cf5f1307799ba1a2a919d0d1932453aba2aba05b08989c0006a0ab35825",
+        "frames": "ab063deb8b1b7fcea34440550e47125a68750b938ef02654cd2f3c2cf3a3ed28",
+        "original": "732ac16e6295c20f165156675d23de7fa500b32420d9fb26263daeaec69a0190"
+      }
+    },
+    {
+      "base": "large18_case_004",
+      "mp4": "assets/media/large18_case_004.mp4",
+      "poster": "assets/media/large18_case_004_poster.webp",
+      "frames": "assets/media/large18_case_004_frames.png",
+      "original": "assets/images/large18_case_004.png",
+      "sizes_bytes": {
+        "mp4": 340813,
+        "poster": 50740,
+        "frames": 313887,
+        "original": 651791
+      },
+      "event_id": "R19010201527434",
+      "window": 0,
+      "split": "Validation",
+      "model": "Large",
+      "sha256": {
+        "mp4": "f093864c5cfa29cf64dfa6156a028970fd8f1dffaa904acbe6ed74baede17a72",
+        "poster": "51c3bf9df39be2212b07a30391aecb430ffdb53495b030f7191b01501d19212e",
+        "frames": "0add9da92e71dbf8e434b3c128c21e0bda17952c0dc1a4cdd091168b7625fe00",
+        "original": "79269f0e153a0dde3cfb62519d3a80da81c7c4b20f8d2b1e4455c8641a97e0e7"
+      }
+    },
+    {
+      "base": "small26_case_000",
+      "mp4": "assets/media/small26_case_000.mp4",
+      "poster": "assets/media/small26_case_000_poster.webp",
+      "frames": "assets/media/small26_case_000_frames.png",
+      "original": "assets/images/small26_case_000.png",
+      "sizes_bytes": {
+        "mp4": 329686,
+        "poster": 47820,
+        "frames": 286527,
+        "original": 644632
+      },
+      "event_id": "R19010201527419",
+      "window": 0,
+      "split": "Validation",
+      "model": "Compact",
+      "sha256": {
+        "mp4": "6e55269b5f666689b7f79ab2b6cc808e267763492a9eb99f1dbb200168fc608d",
+        "poster": "0c2716860a3e37e4561fed53df3bf389eeb99e650a8561be1d0a62583b97b163",
+        "frames": "806baf12688f416e19b67bef1a9ca32a18c26497b2fda697fd5e1d0b5bab6a80",
+        "original": "a781afdfc2b135425bc0c1aed34f44068a8579028f8b13aae235483513d01a7a"
+      }
+    },
+    {
+      "base": "small26_case_002",
+      "mp4": "assets/media/small26_case_002.mp4",
+      "poster": "assets/media/small26_case_002_poster.webp",
+      "frames": "assets/media/small26_case_002_frames.png",
+      "original": "assets/images/small26_case_002.png",
+      "sizes_bytes": {
+        "mp4": 349644,
+        "poster": 58290,
+        "frames": 338869,
+        "original": 713517
+      },
+      "event_id": "R19010201527432",
+      "window": 0,
+      "split": "Validation",
+      "model": "Compact",
+      "sha256": {
+        "mp4": "41fdcbae3252412cb877883b11cd761feb8c3f3747c11846fa601c7b961ae472",
+        "poster": "afd73754dc18823f9100c2b591e950befafbb7f96eb79bf72e79b3cac48bb7c4",
+        "frames": "5a2c490f89ef75128f223077f1f798bfe4e210af7614c59cfa578c120e86aaf4",
+        "original": "70f853961322ede62bfd698ef6640337a1028991ccad4f3a99ae279ccde607fa"
+      }
+    },
+    {
+      "base": "small26_case_004",
+      "mp4": "assets/media/small26_case_004.mp4",
+      "poster": "assets/media/small26_case_004_poster.webp",
+      "frames": "assets/media/small26_case_004_frames.png",
+      "original": "assets/images/small26_case_004.png",
+      "sizes_bytes": {
+        "mp4": 341922,
+        "poster": 53064,
+        "frames": 309014,
+        "original": 649032
+      },
+      "event_id": "R19010201527434",
+      "window": 0,
+      "split": "Validation",
+      "model": "Compact",
+      "sha256": {
+        "mp4": "f813c15bd657a9161215243be37f2a59dddb23407d7621f0869d09701855880e",
+        "poster": "d9735fd97c7a236c3f595169f75158499c1b284b2deb4b83e2562d8df6326db9",
+        "frames": "1461a58c76d0186dffe288af87b359b214ecbc4fa979bea7a98dc41f28f1392b",
+        "original": "608821c4ea41ab588b479d88baae689e8cdabc7d3cd986ba59ea2fc44daed998"
+      }
+    }
+  ]
+}
